@@ -19,7 +19,7 @@ fullstack-mall/
 
 ## 技术栈
 
-- Java 17
+- Java 21
 - Spring Boot
 - Spring Web
 - Spring Security
@@ -47,6 +47,29 @@ fullstack-mall/
 - 基于 MySQL 的初始化表结构和演示数据
 
 ## 快速启动
+
+推荐在 **Git Bash** 中启动。安装 JDK 21、Maven、Docker Desktop 后，先打开 Docker Desktop，再在仓库根目录执行：
+
+```bash
+bash backend/start.sh
+```
+
+如果当前已在 `backend` 目录中，执行 `bash start.sh` 即可。脚本会自动完成以下步骤：
+
+1. 优先使用 mise 已安装的 Java 21；否则使用 `JAVA_HOME` 或 `PATH` 中的 Java，并检查版本。
+2. 首次生成 JWT 密钥并保存到 `backend/.env`，后续启动复用该密钥。此文件已被 Git 忽略。
+3. 启动 MySQL、Redis，并等待容器健康检查通过。
+4. 编译最新后端代码（跳过测试），然后启动服务。按 `Ctrl+C` 停止后端，数据库容器继续运行。
+
+需要调整端口或数据库连接时，可以编辑 `backend/.env`，格式参考 `backend/.env.example`。其中 JDBC URL 等包含 `&` 的值需要用单引号包裹。脚本也支持传递 Spring Boot 参数，例如：
+
+```bash
+bash backend/start.sh --server.port=8081
+```
+
+默认地址为 `http://localhost:8080`，接口文档为 `http://localhost:8080/swagger-ui.html`。
+
+以下为不使用脚本时的手动启动步骤：
 
 ### 1. 启动本地依赖
 
